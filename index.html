@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Onda Saqua</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Biblioteca do mapa -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- JavaScript do mapa -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        defer>
+    </script>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+
+        <h1 class="nome_projeto">ONDA SAQUA</h1>
+
+        <nav class="navbar">
+            <ul class="menu">
+
+                <li class="opcao">
+                    <a href="#inicio" class="nave-link">Início e sobre</a>
+                </li>
+
+                <li class="opcao">
+                    <a href="#eventos" class="nave-link">Eventos</a>
+                </li>
+
+                <li class="opcao">
+                    <a href="#mapa" class="nave-link">Mapa</a>
+                </li>
+
+                <li class="opcao">
+                    <a href="#praias" class="nave-link">Praias</a>
+                </li>
+
+                <li class="opcao">
+                    <a href="#previsao" class="nave-link">Previsão</a>
+                </li>
+
+                <li class="opcao">
+                    <a href="#historia" class="nave-link">História</a>
+                </li>
+
+                <li class="opcao">
+                    <a href="#conta" class="nave-link">Minha conta</a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- INÍCIO -->
+        <section id="inicio" class="pag">
+
+            <img src="banner1.gif" alt="Paisagem de Saquarema" id="banner1">
+
+            <div class="apresentacao">
+
+                <span class="subtitulo">DESCUBRA SAQUAREMA</span>
+
+                <h2>Conheça Saquarema de um jeito diferente!</h2>
+
+                <p>
+                    Encontre praias, turismo, eventos e informações
+                    sobre as belezas e atrações de Saquarema.
+                    Tudo em um só lugar!
+                </p>
+
+                <a href="#mapa" class="botao-explorar">
+                    Explore Saquarema
+                </a>
+
+            </div>
+
+            <!-- SOBRE O PROJETO -->
+            <div class="sobre-projeto">
+
+                <h2>Sobre o Onda Saqua</h2>
+
+                <p>
+                    O Onda Saqua é um projeto desenvolvido para
+                    conectar moradores e visitantes às informações
+                    turísticas de Saquarema, valorizando suas praias,
+                    cultura, comércio e atrações locais.
+                </p>
+
+                <p>
+                    Nossa proposta é facilitar o acesso a informações
+                    importantes sobre a cidade, reunindo diferentes
+                    conteúdos em uma plataforma simples, acessível
+                    e fácil de utilizar.
+                </p>
+
+            </div>
+
+            <!-- RECURSOS -->
+            <div class="recursos">
+
+                <h2>O que você encontra por aqui?</h2>
+
+                <div class="cards-recursos">
+
+                    <div class="card-recurso">
+                        <h3>Praias</h3>
+                        <p>
+                            Conheça as praias e descubra mais sobre
+                            o litoral de Saquarema.
+                        </p>
+                    </div>
+
+                    <div class="card-recurso">
+                        <h3>Previsão</h3>
+                        <p>
+                            Consulte informações sobre as condições climaticas,
+                            do mar e das ondas.
+                        </p>
+                    </div>
+
+                    <div class="card-recurso">
+                        <h3>Eventos</h3>
+                        <p>
+                            Fique por dentro dos eventos e
+                            atividades culturais da cidade.
+                        </p>
+                    </div>
+
+                    <div class="card-recurso">
+                        <h3>Mapa</h3>
+                        <p>
+                            Explore pontos turísticos e monte
+                            seus próprios roteiros.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MENSAGEM FINAL -->
+            <div class="mensagem-final">
+
+                <h2>Saquarema tem muito a oferecer!</h2>
+
+                <p>
+                    Explore, descubra e aproveite tudo o que
+                    a cidade tem de especial.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- EVENTOS -->
+        <section id="eventos" class="pag" style="display: none;">
+
+            <h2>Eventos de Saquarema </h2>
+
+            <p>
+                Descubra eventos culturais, festivais,
+                apresentações e atividades da cidade.
+            </p>
+
+            <div id="listaEventos">
+
+                <!-- Os eventos serão adicionados aqui -->
+
+            </div>
+
+        </section>
+
+
+        <!-- MAPA -->
+        <section id="mapa" class="pag" style="display: none;">
+
+            <h2>Mapa Turístico de Saquarema </h2>
+
+            <p>
+                Explore os principais pontos turísticos,
+                praias e atrações de Saquarema.
+            </p>
+
+            <section class="area-adicionar-lugar" aria-labelledby="tituloAdicionarLugar">
+                <div class="adicionar-lugar-cabecalho">
+                    <div>
+                        <span class="etiqueta-lugar">PARTICIPAÇÃO DA COMUNIDADE</span>
+                        <h3 id="tituloAdicionarLugar">📍 Sugira um novo lugar</h3>
+                        <p>Conhece um cantinho especial de Saquarema? Adicione ao mapa!</p>
+                    </div>
+                    <span class="selo-demonstrativo">Modo demonstrativo</span>
+                </div>
+
+                <form id="formAdicionarLugar" class="form-adicionar-lugar">
+                    <label>Nome do lugar
+                        <input type="text" id="novoLugarNome" maxlength="70" placeholder="Ex.: Restaurante, praça, praia..." required>
+                    </label>
+                    <label>Categoria
+                        <select id="novoLugarCategoria" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option>Praia</option>
+                            <option>Restaurante</option>
+                            <option>Hospedagem</option>
+                            <option>Cultura e história</option>
+                            <option>Natureza e lazer</option>
+                            <option>Comércio</option>
+                            <option>Outro</option>
+                        </select>
+                    </label>
+                    <label class="campo-largo">Descrição
+                        <textarea id="novoLugarDescricao" rows="3" maxlength="240" placeholder="Conte um pouco sobre esse lugar..." required></textarea>
+                    </label>
+                    <label>Latitude
+                        <input type="number" id="novoLugarLatitude" step="any" min="-90" max="90" placeholder="Clique no mapa para preencher" required>
+                    </label>
+                    <label>Longitude
+                        <input type="number" id="novoLugarLongitude" step="any" min="-180" max="180" placeholder="Clique no mapa para preencher" required>
+                    </label>
+                    <label class="campo-largo">Link de uma foto (opcional)
+                        <input type="url" id="novoLugarFoto" placeholder="https://...">
+                    </label>
+                    <p class="instrucao-mapa campo-largo">💡 Dica: clique no ponto desejado no mapa abaixo para preencher latitude e longitude automaticamente.</p>
+                    <button type="submit" class="botao-adicionar-lugar">+ Adicionar lugar ao mapa</button>
+                </form>
+                <div class="aviso-locais-demo">Os lugares ficam salvos somente neste navegador/aparelho. Nesta versão acadêmica, os cadastros não são enviados para outros usuários.</div>
+                <div class="meus-lugares-area">
+                    <h4>Meus lugares adicionados</h4>
+                    <div id="listaLugaresUsuario"><p>Nenhum lugar adicionado ainda.</p></div>
+                </div>
+            </section>
+
+            <div class="mapa-conteudo">
+
+                <!-- MAPA INTERATIVO -->
+                <div id="mapaSaquarema">
+
+                    <!-- O Leaflet será carregado aqui -->
+
+                </div>
+
+                <!-- ROTEIRO -->
+                <div class="area-roteiro">
+
+                    <h3>Meu roteiro turístico </h3>
+
+                    <p>
+                        Selecione os lugares que deseja conhecer
+                        e organize seu passeio.
+                    </p>
+
+                    <div id="listaRoteiro">
+
+                        <p>
+                            Nenhum destino adicionado ainda.
+                        </p>
+
+                    </div>
+
+                    <button id="btnSalvarRoteiro" type="button">
+                        Salvar roteiro
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRAIAS -->
+        <section id="praias" class="pag" style="display: none;">
+
+            <h2>Praias de Saquarema </h2>
+
+            <p>
+                Conheça as praias e as belezas naturais
+                do litoral de Saquarema.
+            </p>
+
+        </section>
+
+
+        <!-- PREVISÃO DO TEMPO E DO MAR -->
+        <section id="previsao" class="pag" style="display: none;">
+            <div class="previsao-cabecalho">
+                <div>
+                    <span class="previsao-etiqueta">ONDA SAQUA • DADOS ATUALIZADOS</span>
+                    <h2>Previsão do tempo e do mar</h2>
+                    <p>Condições previstas para Saquarema, RJ.</p>
+                </div>
+                <button type="button" id="btnAtualizarPrevisao" class="botao-atualizar">↻ Atualizar</button>
+            </div>
+
+            <div id="statusPrevisao" class="status-previsao" role="status" aria-live="polite">
+                Consultando a previsão mais recente...
+            </div>
+
+            <section class="previsao-secao">
+                <div class="titulo-secao-previsao">
+                    <div><span class="previsao-etiqueta">AGORA</span><h3>☀️ Condições do tempo</h3></div>
+                    <span class="previsao-local">📍 Saquarema - RJ</span>
+                </div>
+                <div id="cartoesTempo" class="grade-previsao">
+                    <div class="cartao-previsao cartao-carregando">Carregando dados do tempo...</div>
+                </div>
+            </section>
+
+            <section class="previsao-secao">
+                <div class="titulo-secao-previsao"><div><span class="previsao-etiqueta">OCEANO</span><h3>🌊 Condições do mar</h3></div></div>
+                <div id="cartoesMar" class="grade-previsao">
+                    <div class="cartao-previsao cartao-carregando">Carregando dados do mar...</div>
+                </div>
+                <p class="aviso-mar">Os dados do mar são estimativas de modelos meteorológicos. Antes de entrar na água, confira as bandeiras, as orientações dos guarda-vidas e as condições observadas na praia.</p>
+            </section>
+
+            <section class="previsao-secao">
+                <div class="titulo-secao-previsao"><div><span class="previsao-etiqueta">PRÓXIMOS DIAS</span><h3>📅 Previsão para 7 dias</h3></div></div>
+                <div class="tabela-previsao-wrapper">
+                    <table class="tabela-previsao">
+                        <thead><tr><th>Dia</th><th>Tempo</th><th>Temperatura</th><th>Chuva</th><th>Ondas (máx.)</th><th>Período</th></tr></thead>
+                        <tbody id="listaPrevisaoDias"><tr><td colspan="6">Carregando previsão...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <p class="previsao-rodape">Fonte: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Previsões podem mudar. Horários no fuso de Brasília. <span id="atualizadoEm"></span></p>
+        </section>
+
+
+        <!-- HISTÓRIA -->
+        <section id="historia" class="pag" style="display: none;">
+
+            <h2>História de Saquarema </h2>
+
+            <p>
+                Conheça a história, a cultura e as tradições
+                de Saquarema.
+            </p>
+
+        </section>
+
+<!-- MINHA CONTA -->
+        <section id="conta" class="pag" style="display: none;">
+
+    <h2>Minha conta 👤</h2>
+
+    <div class="area-conta">
+
+        <!-- LOGIN -->
+        <div class="formulario-conta" id="formLogin">
+
+            <h3>Entrar na conta</h3>
+
+            <input
+                type="email"
+                id="emailLogin"
+                placeholder="Seu e-mail"
+            >
+
+            <input
+                type="password"
+                id="senhaLogin"
+                placeholder="Sua senha"
+            >
+
+            <button type="button" id="btnLogin">
+                Entrar
+            </button>
+
+            <p>Não possui uma conta?</p>
+
+            <button type="button" id="btnMostrarCadastro">
+                Criar minha conta
+            </button>
+
+        </div>
+
+
+        <!-- CADASTRO -->
+        <div class="formulario-conta" id="formCadastro" hidden>
+
+            <h3>Criar conta</h3>
+
+            <input
+                type="text"
+                id="nomeCadastro"
+                placeholder="Seu nome"
+            >
+
+            <input
+                type="email"
+                id="emailCadastro"
+                placeholder="Seu e-mail"
+            >
+
+            <input
+                type="password"
+                id="senhaCadastro"
+                placeholder="Crie uma senha"
+            >
+
+            <button type="button" id="btnCadastro">
+                Cadastrar
+            </button>
+
+            <p>Já possui uma conta?</p>
+
+            <button type="button" id="btnMostrarLogin">
+                Voltar para entrar
+            </button>
+
+        </div>
+
+
+        <!-- PERFIL -->
+        <div id="perfilUsuario" style="display: none;">
+
+                    <h3>Bem-vindo ao Onda Saqua!</h3>
+
+                    <p id="nomeUsuario"></p>
+
+                    <h3>Meus roteiros</h3>
+
+                    <div id="roteirosSalvos"></div>
+
+                    <h3>Lugares visitados</h3>
+
+                    <div id="historicoVisitas"></div>
+
+                    <button type="button" id="btnSair">
+                        Sair da conta
+                    </button>
+
+                </div>
+
+                <p id="mensagemConta"></p>
+
+            </div>
+
+</section>
+
+
+    </main>
+
+</body>
+</html>
